@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Starfield mod code | Starfield coding design rules</title>
+<meta name="description" content="These rules cover how we write and check the scripts and records of a Starfield mod, while the Mod Design Rules page says what a mod must be.">
+<link rel="canonical" href="https://taosecurity.github.io/starfield-coding-design-rules/mods.html">
+<link rel="stylesheet" href="assets/house.839a8aa387.css">
+<link rel="stylesheet" href="assets/kit.bca1a2c808.css">
+<link rel="stylesheet" href="assets/rules.e46e1af241.css">
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Pages and sections" data-spy="a.sec"><ul>
+<li><a class="sec" href="#top">Top</a></li>
+<li class="gap"><a class="sec edge h25" href="#whats-new">What&#x27;s new</a></li>
+<li class="grp">On this page</li>
+<li><a class="sec edge h215" href="#m1-what-skipped-stages-set">M1: What skipped stages set</a></li>
+<li><a class="sec edge h160" href="#m2-read-stages-not-names">M2: Read stages, not names</a></li>
+<li><a class="sec edge h265" href="#m3-stop-the-scenes-a-stage-starts">M3: Stop the scenes a stage starts</a></li>
+<li><a class="sec edge h190" href="#m4-wait-after-a-game-move">M4: Wait after a game move</a></li>
+<li><a class="sec edge h320" href="#m5-check-how-a-quest-starts">M5: Check how a quest starts</a></li>
+<li><a class="sec edge h100" href="#m6-use-aliases-before-the-quest-stops">M6: Use aliases before the quest stops</a></li>
+<li><a class="sec edge h240" href="#m7-treat-1-as-cancel">M7: Treat -1 as cancel</a></li>
+<li><a class="sec edge h295" href="#m8-never-set-a-constant">M8: Never set a constant</a></li>
+<li><a class="sec edge h215" href="#m9-test-gates-against-automatic-stages">M9: Test gates against automatic stages</a></li>
+<li><a class="sec edge h160" href="#m10-make-scripted-kills-stick">M10: Make scripted kills stick</a></li>
+<li><a class="sec edge h265" href="#m11-make-text-fit-the-screen">M11: Make text fit the screen</a></li>
+<li><a class="sec edge h190" href="#m12-one-build-per-test">M12: One build per test</a></li>
+<li class="grp">Home</li>
+<li><a class="edge h215" href="index.html">Home</a></li>
+<li class="grp">Rules</li>
+<li><a class="edge h160" href="core.html">Core rules</a></li>
+<li><a class="edge h160" href="tools.html">Tools</a></li>
+<li><a class="edge cur h160" aria-current="page" href="mods.html">Mod code</a></li>
+<li><a class="edge h160" href="web-pages.html">Web pages</a></li>
+<li><a class="edge h160" href="scripts.html">Scripts and hooks</a></li>
+</ul></nav>
+<main>
+<header id="top">
+  <p class="eyebrow">Rules &middot; 12 sections &middot; page built 2026-12-17</p>
+  <div class="titlebar"><h1>Starfield mod code</h1></div>
+  <p class="lede">These rules cover how we write and check the scripts and records of a Starfield mod, while the Mod Design Rules page says what a mod must be.</p>
+  <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
+  <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>.</p>
+  
+</header>
+
+<section id="richards-mods" class="cat mods h350">
+  <h2>Richard is modding</h2>
+  <ul>
+    <li>Try Richard's mods at <a href="https://creations.bethesda.net/en/starfield/all?author_displayname=taosecurity" target="_blank" rel="noopener">Creations</a> and <a href="https://www.nexusmods.com/profile/taosecurity/mods" target="_blank" rel="noopener">Nexus Mods</a>.</li>
+    <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
+  </ul>
+</section>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-17.</strong> The first version of the page: ten tenets, 48 numbered rules in five chapters, five guardrails for AI agents, and a block of the core rules to copy into your own agent.</li></ul></section>
+
+<div class="lead"><p>These rules cover how we write and check the scripts and records of a Starfield mod, while the Mod Design Rules page says what a mod must be. Each rule shows its rule, the reason for it, and how it is checked.</p></div>
+<section class="cat h215" id="m1-what-skipped-stages-set"><h2>M1: What skipped stages set</h2><ul><li><strong>Rule:</strong> Before skipping a vanilla quest ahead, list from the fragment code what every skipped stage sets and starts, and set or rule out each one.</li><li><strong>Why:</strong> A normal playthrough moves pointer quests, globals, markers, and other quests along with the main one. Skipping those leaves later content waiting for a state the game never reaches.</li><li><strong>Checked:</strong> An audit lists what each skipped stage&#x27;s fragment changes outside the quest and searches for the packages, scenes, and conditions that test those stages.</li></ul></section>
+<section class="cat h160" id="m2-read-stages-not-names"><h2>M2: Read stages, not names</h2><ul><li><strong>Rule:</strong> Take a stage&#x27;s meaning, its stopping stage, and what a fragment property points at from the code and the FormID binding, never from names or notes.</li><li><strong>Why:</strong> Stage names, property names, and old notes are often wrong or out of date. A run built on them completes the wrong stage or pays the wrong reward.</li><li><strong>Checked:</strong> For each vanilla stage a script tests or sets, the audit quotes the fragment code or the record field that proves its meaning.</li></ul></section>
+<section class="cat h265" id="m3-stop-the-scenes-a-stage-starts"><h2>M3: Stop the scenes a stage starts</h2><ul><li><strong>Rule:</strong> When a vanilla stage starts a scene, the script stops it before the next menu and checks that it ended.</li><li><strong>Why:</strong> A scene left running can hold the camera, black out the screen, and hide the mod&#x27;s own menus until the player fast travels.</li><li><strong>Checked:</strong> A scan lists every scene the set stages start, and the script stops each one and logs that it ended.</li></ul></section>
+<section class="cat h190" id="m4-wait-after-a-game-move"><h2>M4: Wait after a game move</h2><ul><li><strong>Rule:</strong> When a vanilla stage moves the player, wait until the game has settled before a script moves the player again.</li><li><strong>Why:</strong> A second move while the game&#x27;s own load is still running can hang the load and force the player to quit the game.</li><li><strong>Checked:</strong> Every scripted move goes through one helper that waits after the game&#x27;s last move and checks that the player is loaded and free, and the log shows the wait.</li></ul></section>
+<section class="cat h320" id="m5-check-how-a-quest-starts"><h2>M5: Check how a quest starts</h2><ul><li><strong>Rule:</strong> Read a quest&#x27;s start type before a script starts it, and leave event-started quests to the game.</li><li><strong>Why:</strong> A quest that the Story Manager starts on an event can&#x27;t be started from a script, so the call fails and the mod&#x27;s next step never runs.</li><li><strong>Checked:</strong> The audit lists each quest the script starts with its start type, and an event-started quest gets a wait-and-tell path instead of a start call.</li></ul></section>
+<section class="cat h100" id="m6-use-aliases-before-the-quest-stops"><h2>M6: Use aliases before the quest stops</h2><ul><li><strong>Rule:</strong> Finish all work on a quest&#x27;s aliases before setting the stage that completes it, and treat any alias or property as possibly empty.</li><li><strong>Why:</strong> A completion stage often stops the quest, which empties its aliases. Calls made after that hit None and fail with errors in the log.</li><li><strong>Checked:</strong> The audit marks every stage that stops a quest, and a script call after it on that quest&#x27;s aliases is a defect.</li></ul></section>
+<section class="cat h240" id="m7-treat-1-as-cancel"><h2>M7: Treat -1 as cancel</h2><ul><li><strong>Rule:</strong> Treat a menu result of -1 as backing out by showing the menu again or canceling, never as the first choice.</li><li><strong>Why:</strong> The game returns -1 when the player presses Esc or B. Code that treats it as option 0 picks a choice the player never made.</li><li><strong>Checked:</strong> Each menu handler has a branch for -1, and the test plan backs out of every menu once.</li></ul></section>
+<section class="cat h295" id="m8-never-set-a-constant"><h2>M8: Never set a constant</h2><ul><li><strong>Rule:</strong> Check a global&#x27;s Constant flag before a script sets it, and change only values the game lets a script change.</li><li><strong>Why:</strong> Setting a constant global fails every time and fills the log with errors, while the value the mod meant to change stays the same.</li><li><strong>Checked:</strong> The audit lists every global the scripts set and confirms none is marked Constant.</li></ul></section>
+<section class="cat h215" id="m9-test-gates-against-automatic-stages"><h2>M9: Test gates against automatic stages</h2><ul><li><strong>Rule:</strong> A gate that tests a stage number must be checked against every alias script, timer, and event that can set that stage without the player choosing it.</li><li><strong>Why:</strong> An automatic stage can push a quest past the gate&#x27;s number, so the mod refuses to run for players who did nothing wrong.</li><li><strong>Checked:</strong> For each stage a gate tests, the audit lists what else sets it and compares that with what the mod&#x27;s document tells the player to do first.</li></ul></section>
+<section class="cat h160" id="m10-make-scripted-kills-stick"><h2>M10: Make scripted kills stick</h2><ul><li><strong>Rule:</strong> Clear Protected and Essential on a kill target and its alias before a scripted kill, and confirm the death before setting the death stage.</li><li><strong>Why:</strong> Only the player can kill a protected actor, so a scripted kill leaves the target in bleedout while the quest records a death that never happened.</li><li><strong>Checked:</strong> The audit reads the base record&#x27;s and the alias&#x27;s flags for every kill target, and the script logs whether each kill worked.</li></ul></section>
+<section class="cat h265" id="m11-make-text-fit-the-screen"><h2>M11: Make text fit the screen</h2><ul><li><strong>Rule:</strong> Measure every item description and message page against what the game shows, and keep an item card&#x27;s text to 140 characters or fewer.</li><li><strong>Why:</strong> The game cuts an item card off after about five lines and lets a long page fill the screen, so the player misses the most important line.</li><li><strong>Checked:</strong> A build check counts the characters of each item description and page and fails any that are over the limit.</li></ul></section>
+<section class="cat h190" id="m12-one-build-per-test"><h2>M12: One build per test</h2><ul><li><strong>Rule:</strong> Don&#x27;t build a new version while a test of the last one is still running; collect the fixes and build once when the test ends.</li><li><strong>Why:</strong> Swapping the build during a test mixes versions in the logs and the test plan, and every finding then chases a moving target.</li><li><strong>Checked:</strong> The build step checks that no test of the current version is open before it makes a new zip.</li></ul><p><a href="index.html">Back to the home page</a></p></section>
+
+
+<footer>
+  <p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>.</p>
+  <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.</p>
+  <p>The source is at <a href="https://github.com/taosecurity/starfield-coding-design-rules" target="_blank" rel="noopener">github.com/taosecurity/starfield-coding-design-rules</a>.</p>
+</footer>
+</main>
+</div>
+<script src="assets/kit.063303c34e.js"></script>
+<script src="assets/spy.bb87367892.js"></script>
+<script src="assets/menu-toggle.2c3394fd64.js"></script>
+</body>
+</html>

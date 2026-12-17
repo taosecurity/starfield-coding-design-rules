@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scripts and hooks | Starfield coding design rules</title>
+<meta name="description" content="These rules cover the small helper scripts and agent hooks that run our own work on Windows, on top of the core rules.">
+<link rel="canonical" href="https://taosecurity.github.io/starfield-coding-design-rules/scripts.html">
+<link rel="stylesheet" href="assets/house.839a8aa387.css">
+<link rel="stylesheet" href="assets/kit.bca1a2c808.css">
+<link rel="stylesheet" href="assets/rules.e46e1af241.css">
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Pages and sections" data-spy="a.sec"><ul>
+<li><a class="sec" href="#top">Top</a></li>
+<li class="gap"><a class="sec edge h25" href="#whats-new">What&#x27;s new</a></li>
+<li class="grp">On this page</li>
+<li><a class="sec edge h215" href="#s1-scripts-live-in-files">S1: Scripts live in files</a></li>
+<li><a class="sec edge h160" href="#s2-set-the-text-encoding">S2: Set the text encoding</a></li>
+<li><a class="sec edge h265" href="#s3-set-line-endings-on-purpose">S3: Set line endings on purpose</a></li>
+<li><a class="sec edge h190" href="#s4-test-hooks-on-copies">S4: Test hooks on copies</a></li>
+<li><a class="sec edge h320" href="#s5-stopped-is-not-finished">S5: Stopped is not finished</a></li>
+<li><a class="sec edge h100" href="#s6-browsers-use-one-profile">S6: Browsers use one profile</a></li>
+<li><a class="sec edge h240" href="#s7-keep-big-output-out">S7: Keep big output out</a></li>
+<li class="grp">Home</li>
+<li><a class="edge h215" href="index.html">Home</a></li>
+<li class="grp">Rules</li>
+<li><a class="edge h160" href="core.html">Core rules</a></li>
+<li><a class="edge h160" href="tools.html">Tools</a></li>
+<li><a class="edge h160" href="mods.html">Mod code</a></li>
+<li><a class="edge h160" href="web-pages.html">Web pages</a></li>
+<li><a class="edge cur h160" aria-current="page" href="scripts.html">Scripts and hooks</a></li>
+</ul></nav>
+<main>
+<header id="top">
+  <p class="eyebrow">Rules &middot; 7 sections &middot; page built 2026-12-17</p>
+  <div class="titlebar"><h1>Scripts and hooks</h1></div>
+  <p class="lede">These rules cover the small helper scripts and agent hooks that run our own work on Windows, on top of the core rules.</p>
+  <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
+  <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>.</p>
+  
+</header>
+
+<section id="richards-mods" class="cat mods h350">
+  <h2>Richard is modding</h2>
+  <ul>
+    <li>Try Richard's mods at <a href="https://creations.bethesda.net/en/starfield/all?author_displayname=taosecurity" target="_blank" rel="noopener">Creations</a> and <a href="https://www.nexusmods.com/profile/taosecurity/mods" target="_blank" rel="noopener">Nexus Mods</a>.</li>
+    <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
+  </ul>
+</section>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-17.</strong> The first version of the page: ten tenets, 48 numbered rules in five chapters, five guardrails for AI agents, and a block of the core rules to copy into your own agent.</li></ul></section>
+
+<div class="lead"><p>These rules cover the small helper scripts and agent hooks that run our own work on Windows, on top of the core rules. Each rule shows its rule, the reason for it, and how it is checked.</p></div>
+<section class="cat h215" id="s1-scripts-live-in-files"><h2>S1: Scripts live in files</h2><ul><li><strong>Rule:</strong> Write Python to a .py file and run it in isolated mode, never through a shell heredoc or standard input.</li><li><strong>Why:</strong> A heredoc can hang waiting for input, and the shell can halve backslashes or turn them into control characters in Windows paths.</li><li><strong>Checked:</strong> A hook refuses Python fed through a heredoc or standard input, and its own test covers each refused shape.</li></ul></section>
+<section class="cat h160" id="s2-set-the-text-encoding"><h2>S2: Set the text encoding</h2><ul><li><strong>Rule:</strong> A script that prints or writes text sets UTF-8 itself and never relies on the console&#x27;s code page or on environment variables.</li><li><strong>Why:</strong> Isolated Python on Windows ignores the UTF-8 environment settings, so a redirected print of any non-English character crashes with an encoding error.</li><li><strong>Checked:</strong> A test runs the script with its output redirected to a file and prints a name with non-English characters.</li></ul></section>
+<section class="cat h265" id="s3-set-line-endings-on-purpose"><h2>S3: Set line endings on purpose</h2><ul><li><strong>Rule:</strong> Choose each output file&#x27;s line endings on purpose, compare text with line endings made equal, and never let a tool rewrite them by accident.</li><li><strong>Why:</strong> Git, editors, and stream tools change line endings silently, which makes unchanged files look changed and breaks formats that need one style.</li><li><strong>Checked:</strong> Tests write and compare files in both styles, and a file&#x27;s line endings are checked with a tool that reports them.</li></ul></section>
+<section class="cat h190" id="s4-test-hooks-on-copies"><h2>S4: Test hooks on copies</h2><ul><li><strong>Rule:</strong> Every hook stays silent on its own errors and has a test that runs it on copies of its inputs and logs instead of live ones.</li><li><strong>Why:</strong> A hook runs on every session, so a hook error would break work everywhere. A test that runs the live hook writes false entries into the real log.</li><li><strong>Checked:</strong> The self-test runs each hook&#x27;s test, and each test points the hook at a temporary log and state folder.</li></ul></section>
+<section class="cat h320" id="s5-stopped-is-not-finished"><h2>S5: Stopped is not finished</h2><ul><li><strong>Rule:</strong> After stopping a background script that writes or pushes, check that its whole process tree has ended before saying nothing happened.</li><li><strong>Why:</strong> Stopping a shell in Windows does not stop the programs it started, so a stopped batch can keep writing or pushing.</li><li><strong>Checked:</strong> The stop step lists the child processes and ends any leftover before it reports.</li></ul></section>
+<section class="cat h100" id="s6-browsers-use-one-profile"><h2>S6: Browsers use one profile</h2><ul><li><strong>Rule:</strong> Headless browser runs always use the one shared browser profile folder, never a fresh profile.</li><li><strong>Why:</strong> A fresh profile tries a blank-password Windows logon each time, and ten failures lock the account for ten minutes.</li><li><strong>Checked:</strong> A hook refuses a headless browser command without the shared profile, and its test covers each browser tool.</li></ul></section>
+<section class="cat h240" id="s7-keep-big-output-out"><h2>S7: Keep big output out</h2><ul><li><strong>Rule:</strong> Write big output to a scratch folder outside the project, read it by search, and print only a short summary.</li><li><strong>Why:</strong> Big files fill the disk when they are copied around, and a large result read in full is paid for again on every later turn of an agent session.</li><li><strong>Checked:</strong> A review flags any script that copies large game files into a project or prints a whole dump, page, or log.</li></ul><p><a href="index.html">Back to the home page</a></p></section>
+
+
+<footer>
+  <p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>.</p>
+  <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.</p>
+  <p>The source is at <a href="https://github.com/taosecurity/starfield-coding-design-rules" target="_blank" rel="noopener">github.com/taosecurity/starfield-coding-design-rules</a>.</p>
+</footer>
+</main>
+</div>
+<script src="assets/kit.063303c34e.js"></script>
+<script src="assets/spy.bb87367892.js"></script>
+<script src="assets/menu-toggle.2c3394fd64.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tools and libraries | Starfield coding design rules</title>
+<meta name="description" content="These rules cover how our public command-line tools and libraries are written, tested, and released, on top of the core rules.">
+<link rel="canonical" href="https://taosecurity.github.io/starfield-coding-design-rules/tools.html">
+<link rel="stylesheet" href="assets/house.839a8aa387.css">
+<link rel="stylesheet" href="assets/kit.bca1a2c808.css">
+<link rel="stylesheet" href="assets/rules.e46e1af241.css">
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Pages and sections" data-spy="a.sec"><ul>
+<li><a class="sec" href="#top">Top</a></li>
+<li class="gap"><a class="sec edge h25" href="#whats-new">What&#x27;s new</a></li>
+<li class="grp">On this page</li>
+<li><a class="sec edge h215" href="#t1-run-every-documented-command">T1: Run every documented command</a></li>
+<li><a class="sec edge h160" href="#t2-layer-partial-records">T2: Layer partial records</a></li>
+<li><a class="sec edge h265" href="#t3-compare-with-the-last-release">T3: Compare with the last release</a></li>
+<li><a class="sec edge h190" href="#t4-count-results-from-the-report">T4: Count results from the report</a></li>
+<li><a class="sec edge h320" href="#t5-never-write-over-an-input">T5: Never write over an input</a></li>
+<li><a class="sec edge h100" href="#t6-escape-outside-text">T6: Escape outside text</a></li>
+<li><a class="sec edge h240" href="#t7-names-are-not-paths">T7: Names are not paths</a></li>
+<li><a class="sec edge h295" href="#t8-use-the-standard-release-job">T8: Use the standard release job</a></li>
+<li><a class="sec edge h215" href="#t9-test-on-every-shipped-platform">T9: Test on every shipped platform</a></li>
+<li><a class="sec edge h160" href="#t10-guards-allow-known-shapes">T10: Guards allow known shapes</a></li>
+<li class="grp">Home</li>
+<li><a class="edge h215" href="index.html">Home</a></li>
+<li class="grp">Rules</li>
+<li><a class="edge h160" href="core.html">Core rules</a></li>
+<li><a class="edge cur h160" aria-current="page" href="tools.html">Tools</a></li>
+<li><a class="edge h160" href="mods.html">Mod code</a></li>
+<li><a class="edge h160" href="web-pages.html">Web pages</a></li>
+<li><a class="edge h160" href="scripts.html">Scripts and hooks</a></li>
+</ul></nav>
+<main>
+<header id="top">
+  <p class="eyebrow">Rules &middot; 10 sections &middot; page built 2026-12-17</p>
+  <div class="titlebar"><h1>Tools and libraries</h1></div>
+  <p class="lede">These rules cover how our public command-line tools and libraries are written, tested, and released, on top of the core rules.</p>
+  <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
+  <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>.</p>
+  
+</header>
+
+<section id="richards-mods" class="cat mods h350">
+  <h2>Richard is modding</h2>
+  <ul>
+    <li>Try Richard's mods at <a href="https://creations.bethesda.net/en/starfield/all?author_displayname=taosecurity" target="_blank" rel="noopener">Creations</a> and <a href="https://www.nexusmods.com/profile/taosecurity/mods" target="_blank" rel="noopener">Nexus Mods</a>.</li>
+    <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
+  </ul>
+</section>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-17.</strong> The first version of the page: ten tenets, 48 numbered rules in five chapters, five guardrails for AI agents, and a block of the core rules to copy into your own agent.</li></ul></section>
+
+<div class="lead"><p>These rules cover how our public command-line tools and libraries are written, tested, and released, on top of the core rules. Each rule shows its rule, the reason for it, and how it is checked.</p></div>
+<section class="cat h215" id="t1-run-every-documented-command"><h2>T1: Run every documented command</h2><ul><li><strong>Rule:</strong> Run every command in the README, help text, and agent guide before the first review, and compare its output with the docs.</li><li><strong>Why:</strong> Wrong examples and stale help text were the most common blocking finding in tool reviews. Running the commands finds them in minutes instead of review rounds.</li><li><strong>Checked:</strong> A docs test or a scripted bug-hunt step runs each documented command and fails on any difference apart from paths and times.</li></ul></section>
+<section class="cat h160" id="t2-layer-partial-records"><h2>T2: Layer partial records</h2><ul><li><strong>Rule:</strong> Read a record&#x27;s winning copy only after layering any partial copies over the earlier ones, through the shared helper.</li><li><strong>Why:</strong> Bethesda&#x27;s DLC and update files store some records as partial forms that hold only the fields they change. A tool that treats the last copy as the whole record gives wrong answers on real game data.</li><li><strong>Checked:</strong> Every record-reading feature has a test with a made-up partial winner and a real-data run on a record that a DLC file overrides as a partial form.</li></ul></section>
+<section class="cat h265" id="t3-compare-with-the-last-release"><h2>T3: Compare with the last release</h2><ul><li><strong>Rule:</strong> Each release repeats the last release&#x27;s real-data runs after every fix and explains each difference in the changelog.</li><li><strong>Why:</strong> A real-data comparison catches regressions that unit tests and reviews miss, including bugs that a fix round adds.</li><li><strong>Checked:</strong> The bug hunt and each fix step record the real-data comparison, and an unexplained difference blocks the release.</li></ul></section>
+<section class="cat h190" id="t4-count-results-from-the-report"><h2>T4: Count results from the report</h2><ul><li><strong>Rule:</strong> The result line&#x27;s counts and verdict come from the same rows the report prints, so they can never disagree.</li><li><strong>Why:</strong> Readers and agents trust the summary line. A summary that undercounts or hides warnings sends them the wrong way.</li><li><strong>Checked:</strong> A test builds a case with each kind of finding and checks that the result line&#x27;s counts match the report&#x27;s rows.</li></ul></section>
+<section class="cat h320" id="t5-never-write-over-an-input"><h2>T5: Never write over an input</h2><ul><li><strong>Rule:</strong> Every option that writes a file goes through one shared path guard that refuses to write over an input or another output.</li><li><strong>Why:</strong> A log or output path that lands on an input file destroys the user&#x27;s data. One shared guard is reviewed once instead of in every option.</li><li><strong>Checked:</strong> A test points each writing option at each input and at the other outputs and expects a clear refusal.</li></ul></section>
+<section class="cat h100" id="t6-escape-outside-text"><h2>T6: Escape outside text</h2><ul><li><strong>Rule:</strong> Print text read from files, logs, or plugins through one escape helper that shows control characters as codes.</li><li><strong>Why:</strong> Raw control characters in outside text can fake output lines or change the terminal, so a hostile file could hide what a tool really did.</li><li><strong>Checked:</strong> A test feeds carriage returns and escape sequences through every printed field and expects escaped output.</li></ul></section>
+<section class="cat h240" id="t7-names-are-not-paths"><h2>T7: Names are not paths</h2><ul><li><strong>Rule:</strong> A name read from a file is accepted as a file name only when it has no folder parts, drive, or parent steps.</li><li><strong>Why:</strong> A plugin or archive can carry any text in its name fields. Using that text as a path lets a crafted file read or write outside the folder the user chose.</li><li><strong>Checked:</strong> A test gives names with folders, drives, and <code>..</code> and expects an error that names the file.</li></ul></section>
+<section class="cat h295" id="t8-use-the-standard-release-job"><h2>T8: Use the standard release job</h2><ul><li><strong>Rule:</strong> Every tool repo uses the standard release job: it runs only for a version tag, after every test, with least permission, and builds from the tag.</li><li><strong>Why:</strong> Hand-made release steps skipped tests, published packages before the release existed, and left releases as drafts.</li><li><strong>Checked:</strong> A drift check compares each repo&#x27;s release workflow with the standard and reports any rule it breaks.</li></ul></section>
+<section class="cat h215" id="t9-test-on-every-shipped-platform"><h2>T9: Test on every shipped platform</h2><ul><li><strong>Rule:</strong> Run the tests on each operating system the tool ships for, with paths that have spaces, short names, and both slash styles.</li><li><strong>Why:</strong> Windows and Linux differ in path case, separators, temp folder names, and special files. A test suite run on one system misses the other&#x27;s bugs.</li><li><strong>Checked:</strong> CI runs the full suite on Windows and Linux for any tool released for both.</li></ul></section>
+<section class="cat h160" id="t10-guards-allow-known-shapes"><h2>T10: Guards allow known shapes</h2><ul><li><strong>Rule:</strong> A guard that judges shell commands allows narrow, known-safe command shapes and refuses everything else, instead of parsing the whole shell language.</li><li><strong>Why:</strong> Every shell has quoting and escape rules a parser can miss. Each review round found another syntax gap, so a parser-based guard never converges.</li><li><strong>Checked:</strong> Tests list the allowed shapes and expect refusal for the same commands with extra quoting, escapes, or chaining.</li></ul><p><a href="index.html">Back to the home page</a></p></section>
+
+
+<footer>
+  <p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>.</p>
+  <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.</p>
+  <p>The source is at <a href="https://github.com/taosecurity/starfield-coding-design-rules" target="_blank" rel="noopener">github.com/taosecurity/starfield-coding-design-rules</a>.</p>
+</footer>
+</main>
+</div>
+<script src="assets/kit.063303c34e.js"></script>
+<script src="assets/spy.bb87367892.js"></script>
+<script src="assets/menu-toggle.2c3394fd64.js"></script>
+</body>
+</html>

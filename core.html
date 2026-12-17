@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Core rules | Starfield coding design rules</title>
+<meta name="description" content="These twelve rules apply to every kind of code we write, from command-line tools and Starfield mod scripts to web pages and small helper scripts.">
+<link rel="canonical" href="https://taosecurity.github.io/starfield-coding-design-rules/core.html">
+<link rel="stylesheet" href="assets/house.839a8aa387.css">
+<link rel="stylesheet" href="assets/kit.bca1a2c808.css">
+<link rel="stylesheet" href="assets/rules.e46e1af241.css">
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Pages and sections" data-spy="a.sec"><ul>
+<li><a class="sec" href="#top">Top</a></li>
+<li class="gap"><a class="sec edge h25" href="#whats-new">What&#x27;s new</a></li>
+<li class="grp">On this page</li>
+<li><a class="sec edge h215" href="#c1-do-the-job-first">C1: Do the job first</a></li>
+<li><a class="sec edge h160" href="#c2-check-dont-assume">C2: Check, don&#x27;t assume</a></li>
+<li><a class="sec edge h265" href="#c3-say-only-whats-true">C3: Say only what&#x27;s true</a></li>
+<li><a class="sec edge h190" href="#c4-simplify-dont-harden">C4: Simplify, don&#x27;t harden</a></li>
+<li><a class="sec edge h320" href="#c5-fix-small">C5: Fix small</a></li>
+<li><a class="sec edge h100" href="#c6-use-the-shared-piece">C6: Use the shared piece</a></li>
+<li><a class="sec edge h240" href="#c7-end-honestly">C7: End honestly</a></li>
+<li><a class="sec edge h295" href="#c8-secure-against-the-obvious">C8: Secure against the obvious</a></li>
+<li><a class="sec edge h215" href="#c9-test-what-you-change">C9: Test what you change</a></li>
+<li><a class="sec edge h160" href="#c10-pin-what-builds-it">C10: Pin what builds it</a></li>
+<li><a class="sec edge h265" href="#c11-one-home-per-rule">C11: One home per rule</a></li>
+<li><a class="sec edge h190" href="#c12-review-what-ships">C12: Review what ships</a></li>
+<li class="grp">Home</li>
+<li><a class="edge h215" href="index.html">Home</a></li>
+<li class="grp">Rules</li>
+<li><a class="edge cur h160" aria-current="page" href="core.html">Core rules</a></li>
+<li><a class="edge h160" href="tools.html">Tools</a></li>
+<li><a class="edge h160" href="mods.html">Mod code</a></li>
+<li><a class="edge h160" href="web-pages.html">Web pages</a></li>
+<li><a class="edge h160" href="scripts.html">Scripts and hooks</a></li>
+</ul></nav>
+<main>
+<header id="top">
+  <p class="eyebrow">Rules &middot; 12 sections &middot; page built 2026-12-17</p>
+  <div class="titlebar"><h1>Core rules</h1></div>
+  <p class="lede">These twelve rules apply to every kind of code we write, from command-line tools and Starfield mod scripts to web pages and small helper scripts.</p>
+  <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
+  <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>.</p>
+  
+</header>
+
+<section id="richards-mods" class="cat mods h350">
+  <h2>Richard is modding</h2>
+  <ul>
+    <li>Try Richard's mods at <a href="https://creations.bethesda.net/en/starfield/all?author_displayname=taosecurity" target="_blank" rel="noopener">Creations</a> and <a href="https://www.nexusmods.com/profile/taosecurity/mods" target="_blank" rel="noopener">Nexus Mods</a>.</li>
+    <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
+  </ul>
+</section>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-17.</strong> The first version of the page: ten tenets, 48 numbered rules in five chapters, five guardrails for AI agents, and a block of the core rules to copy into your own agent.</li></ul></section>
+
+<div class="lead"><p>These twelve rules apply to every kind of code we write, from command-line tools and Starfield mod scripts to web pages and small helper scripts. Each rule shows its rule, the reason for it, and how it is checked.</p></div>
+<section class="cat h215" id="c1-do-the-job-first"><h2>C1: Do the job first</h2><ul><li><strong>Rule:</strong> Prove the tool, mod, or page does its intended job on real data before any review or release.</li><li><strong>Why:</strong> A change that passes review but gives a wrong answer on real input has still failed. Runs on real data have caught bugs that code reading and reviews passed.</li><li><strong>Checked:</strong> Before the first review, a run on real inputs is compared with the expected result or with the last release&#x27;s output.</li></ul></section>
+<section class="cat h160" id="c2-check-dont-assume"><h2>C2: Check, don&#x27;t assume</h2><ul><li><strong>Rule:</strong> Read the real thing (all the data, the code that runs, the game&#x27;s own loader) before relying on a fact, and label an unproven cause a suspicion.</li><li><strong>Why:</strong> Samples, names, and notes mislead. A guessed cause written down as fact sends later work in the wrong direction until someone disproves it.</li><li><strong>Checked:</strong> A review asks for the proof behind each stated cause or engine fact (a log line, a record, a full scan, or the loader code, with the game version), and a claim without proof is marked suspected.</li></ul></section>
+<section class="cat h265" id="c3-say-only-whats-true"><h2>C3: Say only what&#x27;s true</h2><ul><li><strong>Rule:</strong> Every command, example, count, and promise in docs, help text, pages, and game text comes from a real run or the data, and is rechecked after each fix.</li><li><strong>Why:</strong> Docs that didn&#x27;t match behavior were the largest single cause of extra review rounds. A reader can&#x27;t tell a wrong example from a broken tool.</li><li><strong>Checked:</strong> A review compares each documented claim with a run or with the data, and the check is repeated after every fix that touches the behavior.</li></ul></section>
+<section class="cat h190" id="c4-simplify-dont-harden"><h2>C4: Simplify, don&#x27;t harden</h2><ul><li><strong>Rule:</strong> For a contrived case, refuse clearly and name the file and the fix; add no retry, fallback, or guard code for cases a responsible user won&#x27;t meet.</li><li><strong>Why:</strong> Each new hardening path becomes the next review round&#x27;s finding. Simplifying ended review loops that hardening kept alive.</li><li><strong>Checked:</strong> A review marks each finding as a defect a responsible user could meet or as a nit, and only defects get new code.</li></ul></section>
+<section class="cat h320" id="c5-fix-small"><h2>C5: Fix small</h2><ul><li><strong>Rule:</strong> A fix changes only what its finding needs; new features, helpers, and cleanups wait for their own release.</li><li><strong>Why:</strong> Two thirds of the findings in one scoring sat in code that earlier fix rounds had added. A small fix gives the next review less new code to break.</li><li><strong>Checked:</strong> A review of a fix compares its diff with the finding and flags anything extra.</li></ul></section>
+<section class="cat h100" id="c6-use-the-shared-piece"><h2>C6: Use the shared piece</h2><ul><li><strong>Rule:</strong> Call the existing helper or template for a known hazard, and fix the template before its copies fork.</li><li><strong>Why:</strong> A hazard already solved in one place comes back wherever new code skips the helper. Hand-edited copies of a template each need their own fix later.</li><li><strong>Checked:</strong> A review looks for an existing helper whenever new code handles a known hazard, and a template change lists every copy that must follow.</li></ul></section>
+<section class="cat h240" id="c7-end-honestly"><h2>C7: End honestly</h2><ul><li><strong>Rule:</strong> Every run ends with a result line and exit code that match what happened; errors name the file and the fix, and nothing fails silently.</li><li><strong>Why:</strong> Scripts, agents, and people act on the last line and the exit code. A wrong or missing result turns a failure into a false pass.</li><li><strong>Checked:</strong> Tests run every exit path including errors and check its result line, its exit code, and what it says it did not check.</li></ul></section>
+<section class="cat h295" id="c8-secure-against-the-obvious"><h2>C8: Secure against the obvious</h2><ul><li><strong>Rule:</strong> Keep secrets, private names, and game code out of output and repos, treat outside text as data, and use no network unless fetching is the job.</li><li><strong>Why:</strong> These are the attacks and leaks a responsible user could meet. Past that line, extra hardening costs more than it protects.</li><li><strong>Checked:</strong> A security review and a private-name scan run on the exact commits that ship.</li></ul></section>
+<section class="cat h215" id="c9-test-what-you-change"><h2>C9: Test what you change</h2><ul><li><strong>Rule:</strong> Every change gets a test that fails without it, and no test depends on the date or on live state.</li><li><strong>Why:</strong> A test that can&#x27;t fail proves nothing. A test tied to the clock or to a live hook breaks on its own and hides real failures.</li><li><strong>Checked:</strong> The new test is shown to fail on the old code, and tests use fixed dates and file copies instead of live ones.</li></ul></section>
+<section class="cat h160" id="c10-pin-what-builds-it"><h2>C10: Pin what builds it</h2><ul><li><strong>Rule:</strong> Pin SDK, language, library, and tool versions so the developer&#x27;s PC and CI build the same thing.</li><li><strong>Why:</strong> Build servers change their images without notice. An unpinned SDK or language version can break a release job or quietly build with a different compiler.</li><li><strong>Checked:</strong> CI prints and checks the SDK and language versions it used, and a release check flags a repo with no pin.</li></ul></section>
+<section class="cat h265" id="c11-one-home-per-rule"><h2>C11: One home per rule</h2><ul><li><strong>Rule:</strong> Keep each rule and fact in one place that others point to, and search everywhere for the old wording when it changes.</li><li><strong>Why:</strong> Copies drift apart. A stale copy makes the next person follow a rule that no longer applies.</li><li><strong>Checked:</strong> After a change, a text search for the old wording and the old version numbers comes back empty.</li></ul></section>
+<section class="cat h190" id="c12-review-what-ships"><h2>C12: Review what ships</h2><ul><li><strong>Rule:</strong> Review the exact commits that ship, re-review every fix, and block only on what a responsible user would meet.</li><li><strong>Why:</strong> An unreviewed fix can carry the next bug straight to users. Blocking on contrived cases makes review loops that never end.</li><li><strong>Checked:</strong> Before a push, the newest clean review round must name the commit being pushed.</li></ul><p><a href="index.html">Back to the home page</a></p></section>
+
+
+<footer>
+  <p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>.</p>
+  <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.</p>
+  <p>The source is at <a href="https://github.com/taosecurity/starfield-coding-design-rules" target="_blank" rel="noopener">github.com/taosecurity/starfield-coding-design-rules</a>.</p>
+</footer>
+</main>
+</div>
+<script src="assets/kit.063303c34e.js"></script>
+<script src="assets/spy.bb87367892.js"></script>
+<script src="assets/menu-toggle.2c3394fd64.js"></script>
+</body>
+</html>
