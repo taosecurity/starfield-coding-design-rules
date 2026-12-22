@@ -7,13 +7,14 @@
 <title>Core rules | Starfield coding design rules</title>
 <meta name="description" content="These twelve rules apply to every kind of code we write, from command-line tools and Starfield mod scripts to web pages and small helper scripts.">
 <link rel="canonical" href="https://taosecurity.github.io/starfield-coding-design-rules/core.html">
-<link rel="stylesheet" href="assets/house.839a8aa387.css">
+<link rel="stylesheet" href="assets/house.1b1444414a.css">
 <link rel="stylesheet" href="assets/kit.bca1a2c808.css">
 <link rel="stylesheet" href="assets/rules.e46e1af241.css">
 </head>
 <body>
 <div class="layout">
-<nav class="toc" aria-label="Pages and sections" data-spy="a.sec"><ul>
+<nav class="toc" aria-label="Pages and sections" data-spy="a.sec" data-menu-key="coding-design-rules"><ul>
+<li class="hub"><a href="https://taosecurity.github.io/">Richard Presents Dev Hub</a></li>
 <li><a class="sec" href="#top">Top</a></li>
 <li class="gap"><a class="sec edge h25" href="#whats-new">What&#x27;s new</a></li>
 <li class="grp">On this page</li>
@@ -40,7 +41,7 @@
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Rules &middot; 12 sections &middot; page built 2026-12-17</p>
+  <p class="eyebrow">Rules &middot; 12 sections &middot; page built 2026-12-21</p>
   <div class="titlebar"><h1>Core rules</h1></div>
   <p class="lede">These twelve rules apply to every kind of code we write, from command-line tools and Starfield mod scripts to web pages and small helper scripts.</p>
   <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
@@ -55,7 +56,7 @@
     <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
   </ul>
 </section>
-<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-17.</strong> Rule S1 now also covers files written through a shell heredoc: write them with an editor tool or a quoted heredoc, because an unquoted one can mangle backslashes in Windows paths.</li><li><strong>2026-12-17.</strong> The first version of the page: ten tenets, 48 numbered rules in five chapters, five guardrails for AI agents, and a block of the core rules to copy into your own agent.</li></ul></section>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-21.</strong> The menu now starts with a link to the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>, which lists Richard&#x27;s other Starfield sites and tools. When you hide the menu, it now stays hidden on every page of this site.</li><li><strong>2026-12-17.</strong> Rule S1 now also covers files written through a shell heredoc: write them with an editor tool or a quoted heredoc, because an unquoted one can mangle backslashes in Windows paths.</li><li><strong>2026-12-17.</strong> The first version of the page: ten tenets, 48 numbered rules in five chapters, five guardrails for AI agents, and a block of the core rules to copy into your own agent.</li></ul></section>
 
 <div class="lead"><p>These twelve rules apply to every kind of code we write, from command-line tools and Starfield mod scripts to web pages and small helper scripts. Each rule shows its rule, the reason for it, and how it is checked.</p></div>
 <section class="cat h215" id="c1-do-the-job-first"><h2>C1: Do the job first</h2><ul><li><strong>Rule:</strong> Prove the tool, mod, or page does its intended job on real data before any review or release.</li><li><strong>Why:</strong> A change that passes review but gives a wrong answer on real input has still failed. Runs on real data have caught bugs that code reading and reviews passed.</li><li><strong>Checked:</strong> Before the first review, a run on real inputs is compared with the expected result or with the last release&#x27;s output.</li></ul></section>
@@ -79,8 +80,8 @@
 </footer>
 </main>
 </div>
-<script src="assets/kit.f498950157.js"></script>
+<script src="assets/kit.fe2c1f35d0.js"></script>
 <script src="assets/spy.4c040438c5.js"></script>
-<script src="assets/menu-toggle.a6ccdea9df.js"></script>
+<script src="assets/menu-toggle.6bfcdd509d.js"></script>
 </body>
 </html>

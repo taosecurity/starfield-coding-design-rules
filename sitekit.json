@@ -1,19 +1,19 @@
 {
  "assets": {
-  "house.css": "assets/house.839a8aa387.css",
+  "house.css": "assets/house.1b1444414a.css",
   "kit.css": "assets/kit.bca1a2c808.css",
-  "kit.js": "assets/kit.f498950157.js",
-  "menu-toggle.js": "assets/menu-toggle.a6ccdea9df.js",
+  "kit.js": "assets/kit.fe2c1f35d0.js",
+  "menu-toggle.js": "assets/menu-toggle.6bfcdd509d.js",
   "rules.css": "assets/rules.e46e1af241.css",
   "spy.js": "assets/spy.4c040438c5.js"
  },
  "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
  "files": [
   ".nojekyll",
-  "assets/house.839a8aa387.css",
+  "assets/house.1b1444414a.css",
   "assets/kit.bca1a2c808.css",
-  "assets/kit.f498950157.js",
-  "assets/menu-toggle.a6ccdea9df.js",
+  "assets/kit.fe2c1f35d0.js",
+  "assets/menu-toggle.6bfcdd509d.js",
   "assets/rules.e46e1af241.css",
   "assets/spy.4c040438c5.js",
   "core.html",
@@ -23,32 +23,32 @@
   "tools.html",
   "web-pages.html"
  ],
- "fingerprint": "sha256:5a75a1cf3a6e3373e4c357954e8afaa69960a4d2c2206b31959cfb26286997b5",
+ "fingerprint": "sha256:3b12c13e197d5b7ff5d04b4b7458f9e8fb8da8df4308fe7496a80f530874e263",
  "kit": "1",
  "pages": {
   "core.html": {
-   "date": "2026-12-17",
-   "hash": "4e2f3148769783535e8ac4764c483e8495cc1b3cfa108e3ddbef1529fa9773c1"
+   "date": "2026-12-21",
+   "hash": "393f553206dcaa5a7b245eca8a4869f557591852b9d045e56e6b3b1b45000fec"
   },
   "index.html": {
-   "date": "2026-12-18",
-   "hash": "396df6fd103f25bf9d8c5a20358d577d0ee115dcfff50006d9ec6c1ab13dfee0"
+   "date": "2026-12-21",
+   "hash": "48499a3cfa82f6f7e482d49e61861faab230af531b05087f9ccfd947ab1154bf"
   },
   "mods.html": {
-   "date": "2026-12-17",
-   "hash": "205c82483ac8251f6ce360a4ed485ce77778bdf33f055809d4b6894017bd599c"
+   "date": "2026-12-21",
+   "hash": "ecdf2bee2d243a6958d1a2f30bf8a1e6982c94721bf57d33ef775db2a783dba8"
   },
   "scripts.html": {
-   "date": "2026-12-17",
-   "hash": "57d47442649aff29a927819f6fb5d74cae0d5cb209a8be6d0a995f4126e27154"
+   "date": "2026-12-21",
+   "hash": "85514979a82d5ddc5571019e1f68cf02c5dc4dbe9db17c4a653491dcb9bb6651"
   },
   "tools.html": {
-   "date": "2026-12-17",
-   "hash": "b19ee8fc0399dc0fcf614f3627da483823572ba2f5837f388b94505ae3123174"
+   "date": "2026-12-21",
+   "hash": "69fb6643998f86aa54a623a53dcaa968c37a2b2bf20503f6a66d45f34c7effb7"
   },
   "web-pages.html": {
-   "date": "2026-12-17",
-   "hash": "3ace4d7c2e49a9e3b5232231f5c9a2a475f6c1539d2490c3224356f4c7df4ae0"
+   "date": "2026-12-21",
+   "hash": "15c6689a25c57aa3e29e19349dba5b51f51f7cfed8f739b2301fc24b85002de8"
   }
  },
  "schema": 1

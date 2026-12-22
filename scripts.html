@@ -7,13 +7,14 @@
 <title>Scripts and hooks | Starfield coding design rules</title>
 <meta name="description" content="These rules cover the small helper scripts and agent hooks that run our own work on Windows, on top of the core rules.">
 <link rel="canonical" href="https://taosecurity.github.io/starfield-coding-design-rules/scripts.html">
-<link rel="stylesheet" href="assets/house.839a8aa387.css">
+<link rel="stylesheet" href="assets/house.1b1444414a.css">
 <link rel="stylesheet" href="assets/kit.bca1a2c808.css">
 <link rel="stylesheet" href="assets/rules.e46e1af241.css">
 </head>
 <body>
 <div class="layout">
-<nav class="toc" aria-label="Pages and sections" data-spy="a.sec"><ul>
+<nav class="toc" aria-label="Pages and sections" data-spy="a.sec" data-menu-key="coding-design-rules"><ul>
+<li class="hub"><a href="https://taosecurity.github.io/">Richard Presents Dev Hub</a></li>
 <li><a class="sec" href="#top">Top</a></li>
 <li class="gap"><a class="sec edge h25" href="#whats-new">What&#x27;s new</a></li>
 <li class="grp">On this page</li>
@@ -35,7 +36,7 @@
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Rules &middot; 7 sections &middot; page built 2026-12-17</p>
+  <p class="eyebrow">Rules &middot; 7 sections &middot; page built 2026-12-21</p>
   <div class="titlebar"><h1>Scripts and hooks</h1></div>
   <p class="lede">These rules cover the small helper scripts and agent hooks that run our own work on Windows, on top of the core rules.</p>
   <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
@@ -50,7 +51,7 @@
     <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
   </ul>
 </section>
-<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-17.</strong> Rule S1 now also covers files written through a shell heredoc: write them with an editor tool or a quoted heredoc, because an unquoted one can mangle backslashes in Windows paths.</li><li><strong>2026-12-17.</strong> The first version of the page: ten tenets, 48 numbered rules in five chapters, five guardrails for AI agents, and a block of the core rules to copy into your own agent.</li></ul></section>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-21.</strong> The menu now starts with a link to the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>, which lists Richard&#x27;s other Starfield sites and tools. When you hide the menu, it now stays hidden on every page of this site.</li><li><strong>2026-12-17.</strong> Rule S1 now also covers files written through a shell heredoc: write them with an editor tool or a quoted heredoc, because an unquoted one can mangle backslashes in Windows paths.</li><li><strong>2026-12-17.</strong> The first version of the page: ten tenets, 48 numbered rules in five chapters, five guardrails for AI agents, and a block of the core rules to copy into your own agent.</li></ul></section>
 
 <div class="lead"><p>These rules cover the small helper scripts and agent hooks that run our own work on Windows, on top of the core rules. Each rule shows its rule, the reason for it, and how it is checked.</p></div>
 <section class="cat h215" id="s1-scripts-live-in-files"><h2>S1: Scripts live in files</h2><ul><li><strong>Rule:</strong> Write Python to a .py file and run it in isolated mode, never through a shell heredoc or standard input, and write other files with an editor tool or a quoted heredoc.</li><li><strong>Why:</strong> A heredoc can hang waiting for input, and the shell can halve backslashes or turn them into control characters in Windows paths.</li><li><strong>Checked:</strong> A hook refuses Python fed through a heredoc or standard input and a file written through an unquoted heredoc, and its own test covers each refused shape.</li></ul></section>
@@ -69,8 +70,8 @@
 </footer>
 </main>
 </div>
-<script src="assets/kit.f498950157.js"></script>
+<script src="assets/kit.fe2c1f35d0.js"></script>
 <script src="assets/spy.4c040438c5.js"></script>
-<script src="assets/menu-toggle.a6ccdea9df.js"></script>
+<script src="assets/menu-toggle.6bfcdd509d.js"></script>
 </body>
 </html>
