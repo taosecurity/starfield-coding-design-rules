@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Starfield mod code | Starfield coding design rules</title>
+<title>Starfield mod code | Starfield Coding Design Rules</title>
 <meta name="description" content="These rules cover how we write and check the scripts and records of a Starfield mod, while the Mod Design Rules page says what a mod must be.">
 <link rel="canonical" href="https://taosecurity.github.io/starfield-coding-design-rules/mods.html">
 <link rel="stylesheet" href="assets/house.1b1444414a.css">
@@ -41,7 +41,7 @@
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Rules &middot; 12 sections &middot; page built 2026-12-21</p>
+  <p class="eyebrow">Rules &middot; 12 sections &middot; page built 2026-12-24</p>
   <div class="titlebar"><h1>Starfield mod code</h1></div>
   <p class="lede">These rules cover how we write and check the scripts and records of a Starfield mod, while the Mod Design Rules page says what a mod must be.</p>
   <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
@@ -56,7 +56,7 @@
     <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
   </ul>
 </section>
-<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-21.</strong> The menu now starts with a link to the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>, which lists Richard&#x27;s other Starfield sites and tools. When you hide the menu, it now stays hidden on every page of this site.</li><li><strong>2026-12-17.</strong> Rule S1 now also covers files written through a shell heredoc: write them with an editor tool or a quoted heredoc, because an unquoted one can mangle backslashes in Windows paths.</li><li><strong>2026-12-17.</strong> The first version of the page: ten tenets, 48 numbered rules in five chapters, five guardrails for AI agents, and a block of the core rules to copy into your own agent.</li></ul></section>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-24.</strong> The site now matches the other Richard Presents pages: the line at the top always has the same order, the last panel is About this page, and the footer links to the place to report a mistake.</li><li><strong>2026-12-21.</strong> The menu now starts with a link to the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>, which lists Richard&#x27;s other Starfield sites and tools. When you hide the menu, it now stays hidden on every page of this site.</li><li><strong>2026-12-17.</strong> Rule S1 now also covers files written through a shell heredoc: write them with an editor tool or a quoted heredoc, because an unquoted one can mangle backslashes in Windows paths.</li></ul><details class="news-older"><summary>Earlier changes (1)</summary><ul><li><strong>2026-12-17.</strong> The first version of the page: ten tenets, 48 numbered rules in five chapters, five guardrails for AI agents, and a block of the core rules to copy into your own agent.</li></ul></details></section>
 
 <div class="lead"><p>These rules cover how we write and check the scripts and records of a Starfield mod, while the Mod Design Rules page says what a mod must be. Each rule shows its rule, the reason for it, and how it is checked.</p></div>
 <section class="cat h215" id="m1-what-skipped-stages-set"><h2>M1: What skipped stages set</h2><ul><li><strong>Rule:</strong> Before skipping a vanilla quest ahead, list from the fragment code what every skipped stage sets and starts, and set or rule out each one.</li><li><strong>Why:</strong> A normal playthrough moves pointer quests, globals, markers, and other quests along with the main one. Skipping those leaves later content waiting for a state the game never reaches.</li><li><strong>Checked:</strong> An audit lists what each skipped stage&#x27;s fragment changes outside the quest and searches for the packages, scenes, and conditions that test those stages.</li></ul></section>
@@ -76,7 +76,7 @@
 <footer>
   <p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>.</p>
   <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.</p>
-  <p>The source is at <a href="https://github.com/taosecurity/starfield-coding-design-rules" target="_blank" rel="noopener">github.com/taosecurity/starfield-coding-design-rules</a>.</p>
+  <p>The source is at <a href="https://github.com/taosecurity/starfield-coding-design-rules" target="_blank" rel="noopener">github.com/taosecurity/starfield-coding-design-rules</a>. Found a mistake? <a href="https://github.com/taosecurity/starfield-coding-design-rules/issues" target="_blank" rel="noopener">Open an issue on GitHub</a>.</p>
 </footer>
 </main>
 </div>

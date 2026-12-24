@@ -8,6 +8,13 @@
   "spy.js": "assets/spy.4c040438c5.js"
  },
  "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
+ "facts": {
+  "counts": [
+   "48 rules",
+   "5 guardrails"
+  ],
+  "game": ""
+ },
  "files": [
   ".nojekyll",
   "assets/house.1b1444414a.css",
@@ -23,32 +30,32 @@
   "tools.html",
   "web-pages.html"
  ],
- "fingerprint": "sha256:d1110df817bdd6b42e80cbdcd2b2bf22de3cb751f992a277e66eb6a835fd425c",
+ "fingerprint": "sha256:462f8f4e1a5b077619671ff2caba11602939e446d320d7a707ec8f35e2317fa3",
  "kit": "1",
  "pages": {
   "core.html": {
-   "date": "2026-12-21",
-   "hash": "ddea57ee75967f4fea7db499c42272789a2b7b2d47f9f590d5ca6fa0f3c4145e"
+   "date": "2026-12-24",
+   "hash": "78172a38717372b1a115192b6fe9c51ba7b676877d35e2bfe707d1320ac19dfd"
   },
   "index.html": {
-   "date": "2026-12-21",
-   "hash": "53a7dc65908033a13fb45e583f9d6cabbb1e93768747aacb03fa2f0ef2dcf2ed"
+   "date": "2026-12-24",
+   "hash": "15e6ffb55a615df025db5116bf52ccb20fea2e277d9e8a8e5fdbb4eb2995fccc"
   },
   "mods.html": {
-   "date": "2026-12-21",
-   "hash": "aa8d2622e93de479223f7ae4bb7c616c3b6e5255a8d930f90d8b207bf7cd2c98"
+   "date": "2026-12-24",
+   "hash": "dacfcaf9d81a02bd0568bf474179de6b7117ac6a96c82e9d5a44c335c503fe07"
   },
   "scripts.html": {
-   "date": "2026-12-21",
-   "hash": "c623bc1741581d530e122cd11867706e0cb867e7e2c7e796bac2078e1273984e"
+   "date": "2026-12-24",
+   "hash": "0e1d4b2937fa37d8c92b3de2e3fc7861f804e239fc7e5caf2a77a277d08988aa"
   },
   "tools.html": {
-   "date": "2026-12-21",
-   "hash": "3c4a4ceac4cf4a828cf61f06a9465103c1590cfd7f2e76e9dfc9b375b45bbf43"
+   "date": "2026-12-24",
+   "hash": "7ec85fdf406536495c925d49e007fef06190102f5da25c6277169c946f238d13"
   },
   "web-pages.html": {
-   "date": "2026-12-21",
-   "hash": "b8dcc4a0cf98d18d38ede27cb5097ca2615c5db383ca6e14dab64bcc3f45484c"
+   "date": "2026-12-24",
+   "hash": "fae9be5ffb1b9ba30ad1b1f464118eb6a4d32b01daa660b36283ee7b4e39bf07"
   }
  },
  "schema": 1
