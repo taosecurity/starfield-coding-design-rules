@@ -5,7 +5,7 @@
   "kit.js": "assets/kit.fe2c1f35d0.js",
   "menu-toggle.js": "assets/menu-toggle.e253f69054.js",
   "rules.css": "assets/rules.e46e1af241.css",
-  "spy.js": "assets/spy.a6accae90a.js"
+  "spy.js": "assets/spy.fff2a227d4.js"
  },
  "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
  "facts": {
@@ -22,7 +22,7 @@
   "assets/kit.fe2c1f35d0.js",
   "assets/menu-toggle.e253f69054.js",
   "assets/rules.e46e1af241.css",
-  "assets/spy.a6accae90a.js",
+  "assets/spy.fff2a227d4.js",
   "core.html",
   "index.html",
   "mods.html",
@@ -30,32 +30,32 @@
   "tools.html",
   "web-pages.html"
  ],
- "fingerprint": "sha256:d399a94ae15ebf6f66affd7e968e76cd3a27ff8eb9fb7d61eba5f5a2fe00faa0",
+ "fingerprint": "sha256:6fc6f3355fc1a0da89bc88794ecbfd3a85e0fbb453a5d95c563d3c7e75fbc928",
  "kit": "1",
  "pages": {
   "core.html": {
    "date": "2026-12-24",
-   "hash": "0ac74eaa5a03a7adb567afe3d96bb7a9410da373e6f6082f218d5739de1013e9"
+   "hash": "090b6820c297e2f9e5ebf1db4a37832dc2ff38a6c0f85316c70879a1582dcf7f"
   },
   "index.html": {
    "date": "2026-12-24",
-   "hash": "06818025cce3323492a6c23d211b6a51944fc755b2864749a4f7150ab8a5c73d"
+   "hash": "1450474131030f7610d94d8ea6ac2ef2c1d6f4e358b31f488a371183e7b0f62c"
   },
   "mods.html": {
    "date": "2026-12-24",
-   "hash": "518e975feab27b20ca3feadeafa6474a5869f2945055deb3f93eaf87143fc5a4"
+   "hash": "7e9e04b97ea27456cf6509f255ea3a7b1a6db930f23fcbab1a962b884adc909e"
   },
   "scripts.html": {
    "date": "2026-12-24",
-   "hash": "e4b9d60a182c9288579987bbe6d55b7cbb0e4b647e81656c48be84b92893e46e"
+   "hash": "a3b6515c77e8b67ace98d0c05adeaaa119ee80f11f02ca009d5cd01e036c01d5"
   },
   "tools.html": {
    "date": "2026-12-24",
-   "hash": "c54dff462619391f41ddc98c100c85ae4987282aba104666833e0cc032cd648a"
+   "hash": "bc38f32e02ea5c4d37e33ac7cceb68b0508a40fbc01942f240f38a8a2f0ddeee"
   },
   "web-pages.html": {
    "date": "2026-12-24",
-   "hash": "90380125678cb8dd81ce8d588d7d83f26157b4c1db354e0002a217c75dcff26a"
+   "hash": "aa5f0a0e5cdd0a9738683a39d6be7bb603e59264eab438011c262763aea088bb"
   }
  },
  "schema": 1
