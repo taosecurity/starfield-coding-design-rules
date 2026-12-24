@@ -3,9 +3,9 @@
   "house.css": "assets/house.35808e449b.css",
   "kit.css": "assets/kit.bca1a2c808.css",
   "kit.js": "assets/kit.fe2c1f35d0.js",
-  "menu-toggle.js": "assets/menu-toggle.649989d7c1.js",
+  "menu-toggle.js": "assets/menu-toggle.e253f69054.js",
   "rules.css": "assets/rules.e46e1af241.css",
-  "spy.js": "assets/spy.8d2eb3f0ee.js"
+  "spy.js": "assets/spy.f14335ce44.js"
  },
  "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
  "facts": {
@@ -20,9 +20,9 @@
   "assets/house.35808e449b.css",
   "assets/kit.bca1a2c808.css",
   "assets/kit.fe2c1f35d0.js",
-  "assets/menu-toggle.649989d7c1.js",
+  "assets/menu-toggle.e253f69054.js",
   "assets/rules.e46e1af241.css",
-  "assets/spy.8d2eb3f0ee.js",
+  "assets/spy.f14335ce44.js",
   "core.html",
   "index.html",
   "mods.html",
@@ -30,32 +30,32 @@
   "tools.html",
   "web-pages.html"
  ],
- "fingerprint": "sha256:72c957e53ae1f980c1dd36dbc6ce394255149cd66f2983c1a5d93a2f9ce9201d",
+ "fingerprint": "sha256:d2b8999b78c4b3cda25055cfe3d1f4e8f2670108bcff98e90463f03302e0e347",
  "kit": "1",
  "pages": {
   "core.html": {
    "date": "2026-12-24",
-   "hash": "2feaeefa6f8e935c64589315180f23fe3a5484679299205cf5567673fc74e278"
+   "hash": "6acb9e4d50410344ddd69dd81507fdac2b8db814ece709811da2d5ab40dafc35"
   },
   "index.html": {
    "date": "2026-12-24",
-   "hash": "9f71faefbee07df66ee1deb6132ca819e78475f19389a766303abdc92c552b10"
+   "hash": "4fda226c6abc0dcf634bfd6c0d81aec3724f0d073d60182975fc9c4f70d0e2ae"
   },
   "mods.html": {
    "date": "2026-12-24",
-   "hash": "0cab1e95b4a60ce49b58ff789b24a2e8a56eeefdfdb25ff4c96697ddd4eccc81"
+   "hash": "d69748ff3118a4a24b6709c41cb68633c32dcd193d2412dc76f066e5ba767ce5"
   },
   "scripts.html": {
    "date": "2026-12-24",
-   "hash": "719d51ee7c30e1da8b9a9b548760ebb0fb46260efc7ab2cbda7f5a5fe330b251"
+   "hash": "5b10e8f358e35736145f660924a7bd9dcfd1d65f6a2c3bb7ebcade39881248d5"
   },
   "tools.html": {
    "date": "2026-12-24",
-   "hash": "109f0aa696a860b9e606063cd78ec7d80b73d47a73b204aef26bb63b11c11c5b"
+   "hash": "f75da40f619a616efca940ba12d59a6b31daa8e76aa2e918019f5a5195cc06b4"
   },
   "web-pages.html": {
    "date": "2026-12-24",
-   "hash": "56fce57c5b478ad4c259fb0bbc1992d6ab1e841f24f55b4ac1c6993991ab4143"
+   "hash": "e362e8a7e6d8b2d4eef34e6b3e3d046786b4e35066710cf67e2a13feb60e1162"
   }
  },
  "schema": 1
