@@ -5,7 +5,7 @@
   "kit.js": "assets/kit.fe2c1f35d0.js",
   "menu-toggle.js": "assets/menu-toggle.e253f69054.js",
   "rules.css": "assets/rules.e46e1af241.css",
-  "spy.js": "assets/spy.816fc8aeaf.js"
+  "spy.js": "assets/spy.a6accae90a.js"
  },
  "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
  "facts": {
@@ -22,7 +22,7 @@
   "assets/kit.fe2c1f35d0.js",
   "assets/menu-toggle.e253f69054.js",
   "assets/rules.e46e1af241.css",
-  "assets/spy.816fc8aeaf.js",
+  "assets/spy.a6accae90a.js",
   "core.html",
   "index.html",
   "mods.html",
@@ -30,32 +30,32 @@
   "tools.html",
   "web-pages.html"
  ],
- "fingerprint": "sha256:337688fc0c54ca981f6b5c99f0a4ee48876bb72c141cf55837e08fb3c85013db",
+ "fingerprint": "sha256:d399a94ae15ebf6f66affd7e968e76cd3a27ff8eb9fb7d61eba5f5a2fe00faa0",
  "kit": "1",
  "pages": {
   "core.html": {
    "date": "2026-12-24",
-   "hash": "16fee7ce7bc9cba64765b6fbc07b54242bf6c672982300f56e5dc2eb3e4b8ef0"
+   "hash": "0ac74eaa5a03a7adb567afe3d96bb7a9410da373e6f6082f218d5739de1013e9"
   },
   "index.html": {
    "date": "2026-12-24",
-   "hash": "ce65f2a67b88739574fc24395800faad5b0a7c6dbef4972688148b0a7e70da6e"
+   "hash": "06818025cce3323492a6c23d211b6a51944fc755b2864749a4f7150ab8a5c73d"
   },
   "mods.html": {
    "date": "2026-12-24",
-   "hash": "c6ec940d8d6d494bcf3300ce2823e7b08a3e4ece58bfab0b76f852e7657539ce"
+   "hash": "518e975feab27b20ca3feadeafa6474a5869f2945055deb3f93eaf87143fc5a4"
   },
   "scripts.html": {
    "date": "2026-12-24",
-   "hash": "ef0dd9b10e7d7e6385ab18383a02e44cffdd34038e85eda1d55468e032f001c1"
+   "hash": "e4b9d60a182c9288579987bbe6d55b7cbb0e4b647e81656c48be84b92893e46e"
   },
   "tools.html": {
    "date": "2026-12-24",
-   "hash": "faec830712be2cc66f1931c3e64cf658e2b1139141887a86dc1ab39af2427153"
+   "hash": "c54dff462619391f41ddc98c100c85ae4987282aba104666833e0cc032cd648a"
   },
   "web-pages.html": {
    "date": "2026-12-24",
-   "hash": "92a74efe0c5224644c9f49abf9eba857782ae72aab9cedb0dede265a0fa8a14b"
+   "hash": "90380125678cb8dd81ce8d588d7d83f26157b4c1db354e0002a217c75dcff26a"
   }
  },
  "schema": 1
