@@ -1,4 +1,4 @@
-# starfield-coding-design-rules
+# Starfield Coding Design Rules
 
 Coding Design Rules lists the rules we follow when we write code for Starfield: command-line tools, mod scripts, web pages and small helper scripts. It gives ten tenets, twelve core rules, four chapters of rules for each kind of code, and five guardrails for AI coding agents, each with the reason for it and how it is checked.
 
@@ -41,4 +41,4 @@ Richard Bejtlich of [Richard Presents Starfield Essentials](https://www.youtube.
 
 This is an unofficial site, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.
 
-The site is static HTML with its own CSS and scripts, and it loads nothing from other sites. Its code (layout, menu and Copy button) is under the MIT license; see [LICENSE](LICENSE).
+The site is static HTML with its own CSS and scripts, and it loads nothing from other sites. Its code (layout, menu and Copy button) is under the MIT license; see [LICENSE](LICENSE). Starfield and its names, text and data belong to their owners.
