@@ -38,6 +38,7 @@
 <li><a class="sec edge h295" href="#t8-use-the-standard-release-job">T8: Use the standard release job</a></li>
 <li><a class="sec edge h215" href="#t9-test-on-every-shipped-platform">T9: Test on every shipped platform</a></li>
 <li><a class="sec edge h160" href="#t10-guards-allow-known-shapes">T10: Guards allow known shapes</a></li>
+<li><a class="sec edge h265" href="#t11-prove-a-names-meaning">T11: Prove a name&#x27;s meaning</a></li>
 <li class="grp">Home</li>
 <li><a class="edge h215" href="index.html">Home</a></li>
 <li class="grp">Rules</li>
@@ -49,7 +50,7 @@
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Rules &middot; 10 sections &middot; page built 2026-12-24</p>
+  <p class="eyebrow">Rules &middot; 11 sections &middot; page built 2026-12-25</p>
   <div class="titlebar"><h1>Tools and libraries</h1></div>
   <p class="lede">These rules cover how our public command-line tools and libraries are written, tested, and released, on top of the core rules.</p>
   <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
@@ -76,7 +77,8 @@
 <section class="cat h240" id="t7-names-are-not-paths"><h2>T7: Names are not paths</h2><ul><li><strong>Rule:</strong> A name read from a file is accepted as a file name only when it has no folder parts, drive, or parent steps.</li><li><strong>Why:</strong> A plugin or archive can carry any text in its name fields. Using that text as a path lets a crafted file read or write outside the folder the user chose.</li><li><strong>Checked:</strong> A test gives names with folders, drives, and <code>..</code> and expects an error that names the file.</li></ul></section>
 <section class="cat h295" id="t8-use-the-standard-release-job"><h2>T8: Use the standard release job</h2><ul><li><strong>Rule:</strong> Every tool repo uses the standard release job: it runs only for a version tag, after every test, with least permission, and builds from the tag.</li><li><strong>Why:</strong> Hand-made release steps skipped tests, published packages before the release existed, and left releases as drafts.</li><li><strong>Checked:</strong> A drift check compares each repo&#x27;s release workflow with the standard and reports any rule it breaks.</li></ul></section>
 <section class="cat h215" id="t9-test-on-every-shipped-platform"><h2>T9: Test on every shipped platform</h2><ul><li><strong>Rule:</strong> Run the tests on each operating system the tool ships for, with paths that have spaces, short names, and both slash styles.</li><li><strong>Why:</strong> Windows and Linux differ in path case, separators, temp folder names, and special files. A test suite run on one system misses the other&#x27;s bugs.</li><li><strong>Checked:</strong> CI runs the full suite on Windows and Linux for any tool released for both.</li></ul></section>
-<section class="cat h160" id="t10-guards-allow-known-shapes"><h2>T10: Guards allow known shapes</h2><ul><li><strong>Rule:</strong> A guard that judges shell commands allows narrow, known-safe command shapes and refuses everything else, instead of parsing the whole shell language.</li><li><strong>Why:</strong> Every shell has quoting and escape rules a parser can miss. Each review round found another syntax gap, so a parser-based guard never converges.</li><li><strong>Checked:</strong> Tests list the allowed shapes and expect refusal for the same commands with extra quoting, escapes, or chaining.</li></ul><p><a href="index.html">Back to the home page</a></p></section>
+<section class="cat h160" id="t10-guards-allow-known-shapes"><h2>T10: Guards allow known shapes</h2><ul><li><strong>Rule:</strong> A guard that judges shell commands allows narrow, known-safe command shapes and refuses everything else, instead of parsing the whole shell language.</li><li><strong>Why:</strong> Every shell has quoting and escape rules a parser can miss. Each review round found another syntax gap, so a parser-based guard never converges.</li><li><strong>Checked:</strong> Tests list the allowed shapes and expect refusal for the same commands with extra quoting, escapes, or chaining.</li></ul></section>
+<section class="cat h265" id="t11-prove-a-names-meaning"><h2>T11: Prove a name&#x27;s meaning</h2><ul><li><strong>Rule:</strong> Before code writes or judges a flag, an enum value, or a stored number by its library name, record the Creation Kit&#x27;s label for it, a count over Starfield.esm with the fits and the misfits, and a proof grade.</li><li><strong>Why:</strong> A library&#x27;s name for a field is a guess at what the game does with it. The same wrong name can sit in every tool that copied it, and a test that pins the value the code wrote proves nothing about the game.</li><li><strong>Checked:</strong> The notes hold the label, the count against the thing the value is said to affect, and a grade (played, counted, a few records, or name only) for each such value. A test name claims an outside source only if the test reads that source.</li></ul><p><a href="index.html">Back to the home page</a></p></section>
 
 
 <footer>

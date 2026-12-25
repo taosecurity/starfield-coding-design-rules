@@ -10,7 +10,7 @@
  "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
  "facts": {
   "counts": [
-   "48 rules",
+   "49 rules",
    "5 guardrails"
   ],
   "game": ""
@@ -39,8 +39,8 @@
    "hash": "3d9768c2ba61c237add8b48e4e68e2c865ee46b37cb06c3da5175897afcdebd4"
   },
   "index.html": {
-   "date": "2026-12-24",
-   "hash": "1651457e62f10d880e39330fa64f50a7a850bb238ea340ab70c4d71ed5cc4c99"
+   "date": "2026-12-25",
+   "hash": "c189eaf7e90ab713cf5b10eb21ed7f3638c72f8331beab0358b7ee2f110a2248"
   },
   "mods.html": {
    "date": "2026-12-24",
@@ -51,8 +51,8 @@
    "hash": "3aebeb6999d46cc554c277970a6f6405fd5335717948c1a4cecaa298c505e778"
   },
   "tools.html": {
-   "date": "2026-12-24",
-   "hash": "27267b634f54f8ec899bf6c2ffa0cf89c142705b4afd976d2982b01ff9cd45b0"
+   "date": "2026-12-25",
+   "hash": "2dc5a4c22cbaed06e9887b2a83da4a610e8422e7ac4d5a4232855f85c7489784"
   },
   "web-pages.html": {
    "date": "2026-12-24",
