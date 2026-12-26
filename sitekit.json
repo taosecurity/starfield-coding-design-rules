@@ -36,27 +36,27 @@
  "pages": {
   "core.html": {
    "date": "2026-12-26",
-   "hash": "41e4b3440d2986ea346fdc58c33b85b36d90b8b4531244f197d7596cbb01d516"
+   "hash": "cb648a57e1608a5836d488641ed948b9b51a1859d8fb993cbdae4fce7e4d3f33"
   },
   "index.html": {
    "date": "2026-12-26",
-   "hash": "bac784e77c9afa1558dde6d7f753e5858940fd751d1346c0031ece8832bb36d4"
+   "hash": "96a14f0dc2a9709f6149dca65ad0d2e912cd9a10384726f7ee9c5c22ab5144f8"
   },
   "mods.html": {
    "date": "2026-12-26",
-   "hash": "baa3b41b814bde27cabc3f79692d9aee261614229f9bfc3a9d4224476637c454"
+   "hash": "ac116b2c02b0dd8ad4f1b3f548ac228b4d7ff06bf0ac1eac6512ab35df48c658"
   },
   "scripts.html": {
    "date": "2026-12-26",
-   "hash": "de0223025eb2802e9ccc26441662fcd9ea13fe613a6a04bb6ffe278dfd6d8ecf"
+   "hash": "f8b1dd6bca0fd1970ecf9103dc1b2d39009664b8109be08f26bfbcdc204f04cb"
   },
   "tools.html": {
    "date": "2026-12-26",
-   "hash": "ea986479522d6884ccf5b8106aec5508608ac4a6b357a3fef387ad6f771df51c"
+   "hash": "0fc73d6659030510481cffc4c1879469e6c0f262657cea3a6b615309f6723f01"
   },
   "web-pages.html": {
    "date": "2026-12-26",
-   "hash": "db4f23d92d1a1ba3cc449ef29505107523c9077d3b56a747faec5977795c4365"
+   "hash": "2ee9b4d9066f899ff587747dbb575c492ca1d05761a62646f004a55f366c0b05"
   }
  },
  "schema": 1
