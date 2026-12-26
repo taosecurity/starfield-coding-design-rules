@@ -10,7 +10,7 @@
  "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
  "facts": {
   "counts": [
-   "49 rules",
+   "50 rules",
    "5 guardrails"
   ],
   "game": ""
@@ -31,32 +31,32 @@
   "tools.html",
   "web-pages.html"
  ],
- "fingerprint": "sha256:d4da137eaf7a278e25f7a4f372969025c1cfb87c424286c7c94ed01a3f0b43b3",
+ "fingerprint": "sha256:7f653a83b2d933118d10efc8fdc79b88b3d1f77527a37e8829f88c48a7d0785f",
  "kit": "1",
  "pages": {
   "core.html": {
-   "date": "2026-12-24",
-   "hash": "3d9768c2ba61c237add8b48e4e68e2c865ee46b37cb06c3da5175897afcdebd4"
+   "date": "2026-12-26",
+   "hash": "f4a715c340716304ac53d5ff3b3e77a2a35f9165f61d4c318f4fb8e3d1406f21"
   },
   "index.html": {
-   "date": "2026-12-25",
-   "hash": "c189eaf7e90ab713cf5b10eb21ed7f3638c72f8331beab0358b7ee2f110a2248"
+   "date": "2026-12-26",
+   "hash": "1f415eeb8c9c774c8c14a82a504964baa32c798ffaae8b02454152d0a9398eb8"
   },
   "mods.html": {
-   "date": "2026-12-24",
-   "hash": "99e87c68309dc51e9b20851d6c39242c4366ed3ac2e06b1a10bc027db4326782"
+   "date": "2026-12-26",
+   "hash": "450931c3275856d612382b217142a2a2c871966ad7910b57c724b11e83b09f68"
   },
   "scripts.html": {
-   "date": "2026-12-24",
-   "hash": "3aebeb6999d46cc554c277970a6f6405fd5335717948c1a4cecaa298c505e778"
+   "date": "2026-12-26",
+   "hash": "fc300b681038d8c92aefe518fdc8998b465d8fe8b23faecb7a4ab3d667d54f08"
   },
   "tools.html": {
-   "date": "2026-12-25",
-   "hash": "2dc5a4c22cbaed06e9887b2a83da4a610e8422e7ac4d5a4232855f85c7489784"
+   "date": "2026-12-26",
+   "hash": "b4e46203a3dc3f0129e906320019a8a52c4c44254cecc27decf1feae8c33893c"
   },
   "web-pages.html": {
-   "date": "2026-12-24",
-   "hash": "35364c35b272b2f1247086fb1afb064cfb404a3121a1bc31b3f27a43ebf73d7f"
+   "date": "2026-12-26",
+   "hash": "ec55ef558d55b100d6fac43dd923cbd6e71e6b4c8f486154a50d9f6020a4a874"
   }
  },
  "schema": 1
