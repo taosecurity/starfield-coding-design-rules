@@ -4,7 +4,7 @@
   "kit.css": "assets/kit.bca1a2c808.css",
   "kit.js": "assets/kit.fe2c1f35d0.js",
   "menu-toggle.js": "assets/menu-toggle.e253f69054.js",
-  "rules.css": "assets/rules.e46e1af241.css",
+  "rules.css": "assets/rules.24ea6fa8da.css",
   "spy.js": "assets/spy.fff2a227d4.js"
  },
  "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
@@ -21,7 +21,7 @@
   "assets/kit.bca1a2c808.css",
   "assets/kit.fe2c1f35d0.js",
   "assets/menu-toggle.e253f69054.js",
-  "assets/rules.e46e1af241.css",
+  "assets/rules.24ea6fa8da.css",
   "assets/spy.fff2a227d4.js",
   "core.html",
   "index.html",
@@ -31,32 +31,32 @@
   "tools.html",
   "web-pages.html"
  ],
- "fingerprint": "sha256:3c9dff75bdfa50dc1ab26c99f5fd9608de72f702fe8eff1ea97d6ecbea5494ed",
+ "fingerprint": "sha256:97a92a190e5dc03f8fba0febf4e5f5d7a1d63fbe4315aaea4416082488f0b90b",
  "kit": "1",
  "pages": {
   "core.html": {
    "date": "2026-12-26",
-   "hash": "2390b76afec6fd0dc939ea2cc3b4220b2de368127febccb5810d250c1036bf21"
+   "hash": "395f97efaa893b8fa1dfa01a7e40c207b143fee1f9897679d776582f65cd7f9c"
   },
   "index.html": {
    "date": "2026-12-26",
-   "hash": "4078b8a37ffe76fa31e45e2402d46de5ed1907f890515798533ab8498953e974"
+   "hash": "61e6f409ab2cc123c4ddcfff2e731d5898e12507eb3c5e52f89ae075b68c75f5"
   },
   "mods.html": {
    "date": "2026-12-26",
-   "hash": "659c2b579232cd184503ef7133920350bdeb21a4360a6e26d53f1be7ad67299b"
+   "hash": "8729e38dec466d017d0d525170bfd49422173a8be36dce25798ebe89158546bb"
   },
   "scripts.html": {
    "date": "2026-12-26",
-   "hash": "808e44ded8e6614194bf5c0325fcabdcf6b55c8cdc2ca902f2552f81cb9a62f6"
+   "hash": "864de33d3ee8a6c4a2e3efdcee23eaa501d008c1f70417babc815b071fcb1314"
   },
   "tools.html": {
    "date": "2026-12-26",
-   "hash": "e530fd878d9b9a09445474acf0932bbc74bcd7df866e60d68fee6efd01a3b6dd"
+   "hash": "e2243dee97d8df50bfddda11f73d76298e44812c1f60d3e0869f7e2c3d51738d"
   },
   "web-pages.html": {
    "date": "2026-12-26",
-   "hash": "7adb41ef82b09e73fffeebfaea0694d803fc4fb89cad07ca812829adc763fc73"
+   "hash": "bd480c4cdc12a14f43053df3d1f04de19dd52fd82da44322791b772784e796c3"
   }
  },
  "schema": 1
