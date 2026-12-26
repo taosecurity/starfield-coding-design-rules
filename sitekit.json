@@ -31,32 +31,32 @@
   "tools.html",
   "web-pages.html"
  ],
- "fingerprint": "sha256:7f653a83b2d933118d10efc8fdc79b88b3d1f77527a37e8829f88c48a7d0785f",
+ "fingerprint": "sha256:3c9dff75bdfa50dc1ab26c99f5fd9608de72f702fe8eff1ea97d6ecbea5494ed",
  "kit": "1",
  "pages": {
   "core.html": {
    "date": "2026-12-26",
-   "hash": "f4a715c340716304ac53d5ff3b3e77a2a35f9165f61d4c318f4fb8e3d1406f21"
+   "hash": "2390b76afec6fd0dc939ea2cc3b4220b2de368127febccb5810d250c1036bf21"
   },
   "index.html": {
    "date": "2026-12-26",
-   "hash": "1f415eeb8c9c774c8c14a82a504964baa32c798ffaae8b02454152d0a9398eb8"
+   "hash": "4078b8a37ffe76fa31e45e2402d46de5ed1907f890515798533ab8498953e974"
   },
   "mods.html": {
    "date": "2026-12-26",
-   "hash": "450931c3275856d612382b217142a2a2c871966ad7910b57c724b11e83b09f68"
+   "hash": "659c2b579232cd184503ef7133920350bdeb21a4360a6e26d53f1be7ad67299b"
   },
   "scripts.html": {
    "date": "2026-12-26",
-   "hash": "fc300b681038d8c92aefe518fdc8998b465d8fe8b23faecb7a4ab3d667d54f08"
+   "hash": "808e44ded8e6614194bf5c0325fcabdcf6b55c8cdc2ca902f2552f81cb9a62f6"
   },
   "tools.html": {
    "date": "2026-12-26",
-   "hash": "b4e46203a3dc3f0129e906320019a8a52c4c44254cecc27decf1feae8c33893c"
+   "hash": "e530fd878d9b9a09445474acf0932bbc74bcd7df866e60d68fee6efd01a3b6dd"
   },
   "web-pages.html": {
    "date": "2026-12-26",
-   "hash": "ec55ef558d55b100d6fac43dd923cbd6e71e6b4c8f486154a50d9f6020a4a874"
+   "hash": "7adb41ef82b09e73fffeebfaea0694d803fc4fb89cad07ca812829adc763fc73"
   }
  },
  "schema": 1
